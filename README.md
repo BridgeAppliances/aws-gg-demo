@@ -40,7 +40,7 @@ The commands used in the demos along with additional setup steps can be found in
 
 ## Slides
 
-The slides for the presentation are included in this repository. [Add the file name and link here once added.]
+The slides for the presentation can be in `GG-AWS-4-16-26.pdf`
 
 ---
 
