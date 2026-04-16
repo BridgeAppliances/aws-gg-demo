@@ -1,0 +1,22 @@
+{
+    "component": {
+      "com.bridgeappliances.piDemoAPI": {
+        "author": "Bridge Appliances",
+        "version": "NEXT_PATCH",
+        "build": {
+          "build_system": "custom",
+          "custom_build_command": [
+            "bash",
+            "build.sh",
+            "com.bridgeappliances.piDemoAPI",
+            "NEXT_PATCH"
+          ]
+        },
+        "publish": {
+          "bucket": "pi-demo-iot-inf-sandbox-artifacts",
+          "region": "us-east-1"
+        }
+      }
+    },
+    "gdk_version": "1.6.0"
+}

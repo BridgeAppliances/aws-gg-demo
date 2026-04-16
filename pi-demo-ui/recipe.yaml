@@ -1,0 +1,16 @@
+---
+RecipeFormatVersion: "2020-01-25"
+ComponentName: "com.bridgeappliances.piDemoUI"
+ComponentVersion: "NEXT_PATCH"
+ComponentDescription: "This is the Pi Demo UI component which is a static react app"
+ComponentPublisher: "Bridge Appliances, Inc."
+Manifests:
+  - Platform:
+      os: all
+    Artifacts:
+      - URI: "s3://BUCKET_NAME/COMPONENT_NAME/COMPONENT_VERSION/build.zip"
+        Unarchive: ZIP
+    Lifecycle:
+      run: |-
+        cd {artifacts:decompressedPath}/build/dist/
+        exec python3 -m http.server 3000 --bind 0.0.0.0

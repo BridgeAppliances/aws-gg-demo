@@ -1,0 +1,26 @@
+---
+RecipeFormatVersion: "2020-01-25"
+ComponentName: "com.bridgeappliances.piDemoAPI"
+ComponentVersion: "NEXT_PATCH"
+ComponentDescription: "This is the Pi Demo API component which takes messages from the React UI"
+ComponentPublisher: "Bridge Appliances, Inc."
+
+Manifests:
+  - Platform:
+      os: all
+    Artifacts:
+      - URI: "s3://BUCKET_NAME/COMPONENT_NAME/COMPONENT_VERSION/build.zip"
+        Unarchive: ZIP
+    Lifecycle:
+      Install: |-
+        set -e
+        python3 -m venv "{work:path}/venv"
+
+        "{work:path}/venv/bin/pip" install \
+          --no-index \
+          --find-links "{artifacts:decompressedPath}/build/wheelhouse" \
+          -r "{artifacts:decompressedPath}/build/requirements.txt"
+
+      Run:
+        RequiresPrivilege: true
+        Script: '"{work:path}/venv/bin/python" -u "{artifacts:decompressedPath}/build/main.py"'
